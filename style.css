@@ -1,0 +1,1656 @@
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --ivory: #f8f4ec;
+    --cream: #eee7d9;
+    --green: #294638;
+    --dark-green: #1d3429;
+    --burgundy: #783b48;
+    --gold: #b69a65;
+    --text: #51483f;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+section {
+    position: relative;
+}
+
+
+/* =========================================
+   2. COVER PAGE
+========================================= */
+
+.cover-page {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 650px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.cover-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.02);
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(15, 25, 20, 0.30),
+            rgba(15, 25, 20, 0.60),
+            rgba(15, 25, 20, 0.72)
+        );
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    padding: 30px 15px;
+    animation: fadeIn 1.5s ease;
+}
+
+.cover-subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+    font-weight: 400;
+}
+
+.cover-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fffaf1;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.2);
+}
+
+.cover-names span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    margin: 0;
+}
+
+.cover-divider {
+    width: 75px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.cover-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+}
+
+.cover-guest {
+    margin-bottom: 25px;
+}
+
+.cover-guest p {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.cover-guest h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.open-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 28px;
+    border: 1px solid rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.12);
+    color: white;
+    letter-spacing: 2px;
+    font-size: 10px;
+    transition: 0.4s;
+    backdrop-filter: blur(5px);
+}
+
+.open-button:hover {
+    background: var(--ivory);
+    color: var(--green);
+}
+
+.button-icon {
+    font-size: 17px;
+}
+
+
+/* =========================================
+   3. SAVE THE DATE
+========================================= */
+
+.save-date-page {
+    min-height: 100svh;
+    padding: 75px 20px;
+    background:
+        radial-gradient(
+            circle at center,
+            #fffdf8 0%,
+            var(--ivory) 70%
+        );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.save-date-frame {
+    width: 100%;
+    max-width: 460px;
+    min-height: 650px;
+    padding: 12px;
+    border: 1px solid var(--gold);
+    border-radius: 220px 220px 12px 12px;
+    position: relative;
+}
+
+.save-date-frame::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(182,154,101,0.55);
+    border-radius: 215px 215px 8px 8px;
+    pointer-events: none;
+}
+
+.save-date-inner {
+    min-height: 624px;
+    height: 100%;
+    border: 1px solid rgba(41,70,56,0.25);
+    border-radius: 210px 210px 5px 5px;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 25px 35px;
+}
+
+.save-date-subtitle {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--green);
+    margin-bottom: 35px;
+}
+
+.save-date-flower {
+    font-size: 55px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.save-date-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 12vw, 80px);
+    color: var(--burgundy);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.save-date-names span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.save-date-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    letter-spacing: 4px;
+    color: var(--green);
+    margin-top: 35px;
+}
+
+.save-date-day {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--burgundy);
+    margin-top: 12px;
+}
+
+.save-date-button {
+    margin-top: 45px;
+    padding: 13px 35px;
+    background: var(--green);
+    color: white;
+    border: 1px solid var(--green);
+    letter-spacing: 3px;
+    font-size: 10px;
+    transition: 0.4s;
+}
+
+.save-date-button:hover {
+    background: transparent;
+    color: var(--green);
+}
+
+.save-date-footer {
+    margin-top: 35px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--green);
+}
+
+
+/* FLORAL DECORATION */
+
+.floral-decoration {
+    position: absolute;
+    color: var(--gold);
+    font-size: 75px;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.floral-top-left {
+    top: 30px;
+    left: 20px;
+}
+
+.floral-top-right {
+    top: 30px;
+    right: 20px;
+}
+
+.floral-bottom-left {
+    bottom: 30px;
+    left: 20px;
+}
+
+.floral-bottom-right {
+    bottom: 30px;
+    right: 20px;
+}
+
+
+/* =========================================
+   4. MAIN HERO
+========================================= */
+
+.hero-section {
+    height: 85svh;
+    min-height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.15),
+        rgba(0,0,0,0.58)
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-subtitle {
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.hero-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 11vw, 100px);
+    font-weight: 400;
+}
+
+.hero-names span {
+    color: #e0c58d;
+}
+
+.hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 5px;
+    font-size: 17px;
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   5. OPENING SECTION
+========================================= */
+
+.opening-section {
+    padding: 110px 25px;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+    font-weight: 500;
+}
+
+.opening-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 65px);
+    font-weight: 400;
+    color: var(--green);
+    line-height: 1.1;
+}
+
+.ornament-divider {
+    color: var(--gold);
+    font-size: 35px;
+    margin: 25px 0;
+}
+
+.opening-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+
+/* =========================================
+   6. COUPLE SECTION
+========================================= */
+
+.couple-section {
+    padding: 100px 20px;
+    background: #eee8dc;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 58px);
+    font-weight: 400;
+    color: var(--green);
+}
+
+.couple-card {
+    max-width: 800px;
+    margin: 0 auto 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+}
+
+.couple-image {
+    width: 270px;
+    height: 360px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 180px 180px 5px 5px;
+    border: 6px solid var(--ivory);
+    outline: 1px solid var(--gold);
+    outline-offset: 5px;
+}
+
+.couple-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s;
+}
+
+.couple-image:hover img {
+    transform: scale(1.07);
+}
+
+.couple-detail {
+    text-align: center;
+    max-width: 300px;
+}
+
+.couple-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.couple-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--burgundy);
+    margin-bottom: 20px;
+}
+
+.couple-parents {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.couple-separator {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    color: var(--gold);
+    margin: 10px 0 40px;
+}
+
+
+/* =========================================
+   7. COUNTDOWN
+========================================= */
+
+.countdown-section {
+    padding: 100px 20px;
+    background: var(--green);
+    text-align: center;
+}
+
+.countdown-section .section-label {
+    color: #d4bd8c;
+}
+
+.countdown-section .section-title {
+    color: var(--ivory);
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.countdown-item {
+    width: 100px;
+    padding: 20px 10px;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+.countdown-item span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    color: white;
+}
+
+.countdown-item p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #d9cba9;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   8. GALLERY
+========================================= */
+
+/* =========================================
+   GALLERY - 6 PHOTOS
+========================================= */
+
+.gallery-section {
+    padding: 110px 25px;
+    background: var(--ivory);
+}
+
+.gallery-container {
+    max-width: 950px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.gallery-photo {
+    height: 430px;
+    overflow: hidden;
+
+    border: 7px solid white;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.gallery-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+.gallery-photo:hover img {
+    transform: scale(1.08);
+}
+
+/* Tampilan HP */
+
+@media screen and (max-width: 480px) {
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-photo {
+        height: 420px;
+    }
+
+}
+
+
+/* =========================================
+   9. WEDDING EVENTS
+========================================= */
+
+.event-section {
+    padding: 110px 20px;
+    background: #eee8dc;
+}
+
+.event-intro {
+    max-width: 550px;
+    margin: 20px auto 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.event-card {
+    position: relative;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: var(--ivory);
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(182,154,101,0.4);
+    outline-offset: 7px;
+}
+
+.event-ornament {
+    font-size: 45px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.event-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 400;
+    color: var(--burgundy);
+}
+
+.event-divider {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.event-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.event-time {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.event-location {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.location-button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    background: var(--green);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.location-button:hover {
+    background: var(--burgundy);
+}
+
+
+/* =========================================
+   10. RSVP
+========================================= */
+
+.rsvp-section {
+    padding: 110px 20px;
+    text-align: center;
+}
+
+.rsvp-text {
+    max-width: 450px;
+    margin: 20px auto 35px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+#rsvpForm {
+    max-width: 450px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#rsvpForm input,
+#rsvpForm select {
+    width: 100%;
+    padding: 17px;
+    background: transparent;
+    border: 1px solid #c8bba5;
+    outline: none;
+    font-size: 13px;
+    color: var(--text);
+}
+
+#rsvpForm input:focus,
+#rsvpForm select:focus {
+    border-color: var(--green);
+}
+
+.rsvp-button {
+    padding: 17px;
+    border: none;
+    background: var(--green);
+    color: white;
+    letter-spacing: 2px;
+    font-size: 10px;
+    transition: 0.3s;
+}
+
+.rsvp-button:hover {
+    background: var(--burgundy);
+}
+
+
+/* =========================================
+   11. CLOSING
+========================================= */
+
+.closing-section {
+    padding: 110px 25px 70px;
+    background: var(--green);
+    text-align: center;
+    color: white;
+}
+
+.closing-flower {
+    font-size: 55px;
+    color: #d2b77f;
+    margin-bottom: 30px;
+}
+
+.closing-section .section-label {
+    color: #d2b77f;
+}
+
+.closing-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px, 10vw, 85px);
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 30px;
+}
+
+.closing-names span {
+    color: #d2b77f;
+}
+
+.closing-text,
+.closing-thanks {
+    max-width: 550px;
+    margin: 20px auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #eee8dc;
+}
+
+.closing-divider {
+    width: 60px;
+    height: 1px;
+    background: #d2b77f;
+    margin: 40px auto;
+}
+
+.closing-footer {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #d2b77f;
+}
+
+
+/* =========================================
+   12. MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--green);
+    color: white;
+    font-size: 25px;
+    z-index: 999;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+    animation: rotateMusic 5s linear infinite;
+}
+
+.music-button.paused {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   13. ANIMATION
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotateMusic {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.reveal {
+    animation: fadeIn 1s ease both;
+}
+
+
+/* =========================================
+   14. RESPONSIVE TABLET
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .cover-page {
+        min-height: 600px;
+    }
+
+    .save-date-frame {
+        max-width: 420px;
+    }
+
+    .couple-card {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .couple-image {
+        width: 250px;
+        height: 330px;
+    }
+
+    .couple-detail {
+        max-width: 100%;
+    }
+
+    .gallery-photo {
+        height: 350px;
+    }
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE MOBILE
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .cover-page {
+        min-height: 600px;
+    }
+
+    .cover-content {
+        padding: 20px;
+    }
+
+    .cover-subtitle {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .cover-date {
+        font-size: 18px;
+    }
+
+    .cover-guest h3 {
+        font-size: 20px;
+    }
+
+    .save-date-page {
+        padding: 50px 15px;
+    }
+
+    .save-date-frame {
+        min-height: 570px;
+        padding: 9px;
+        border-radius: 180px 180px 10px 10px;
+    }
+
+    .save-date-frame::before {
+        border-radius: 175px 175px 7px 7px;
+    }
+
+    .save-date-inner {
+        min-height: 544px;
+        padding: 50px 15px 30px;
+        border-radius: 170px 170px 5px 5px;
+    }
+
+    .save-date-subtitle {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .save-date-flower {
+        font-size: 43px;
+    }
+
+    .save-date-date {
+        font-size: 19px;
+    }
+
+    .floral-decoration {
+        font-size: 45px;
+    }
+
+    .floral-top-left,
+    .floral-bottom-left {
+        left: 5px;
+    }
+
+    .floral-top-right,
+    .floral-bottom-right {
+        right: 5px;
+    }
+
+    .hero-section {
+        height: 75svh;
+        min-height: 500px;
+    }
+
+    .hero-subtitle {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .hero-date {
+        font-size: 14px;
+    }
+
+    .opening-section,
+    .couple-section,
+    .gallery-section,
+    .event-section,
+    .rsvp-section {
+        padding: 75px 20px;
+    }
+
+    .opening-text {
+        font-size: 18px;
+    }
+
+    .section-heading {
+        margin-bottom: 45px;
+    }
+
+    .couple-image {
+        width: 230px;
+        height: 310px;
+    }
+
+    .couple-name {
+        font-size: 47px;
+    }
+
+    .countdown-container {
+        gap: 10px;
+    }
+
+    .countdown-item {
+        width: 72px;
+        padding: 15px 5px;
+    }
+
+    .countdown-item span {
+        font-size: 34px;
+    }
+
+    .countdown-item p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .gallery-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-photo {
+        height: 420px;
+    }
+
+    .event-card {
+        padding: 45px 18px;
+    }
+
+    .event-title {
+        font-size: 36px;
+    }
+
+    .event-location {
+        font-size: 17px;
+    }
+
+    .closing-section {
+        padding: 85px 20px 55px;
+    }
+
+    .closing-text,
+    .closing-thanks {
+        font-size: 18px;
+    }
+
+    .music-button {
+        width: 43px;
+        height: 43px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+}
+
+
+/* =========================================
+   16. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   GLOBAL WEDDING ANIMATIONS
+========================================= */
+
+/* Semua elemen animasi */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 1.1s ease,
+        transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   1. COVER ANIMATION
+========================================= */
+
+.cover-background {
+    animation: coverZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes coverZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+.cover-subtitle {
+    animation: fadeDown 1.5s ease both;
+}
+
+.cover-names {
+    animation: nameReveal 2s ease both;
+}
+
+.cover-divider {
+    animation: dividerReveal 2s ease both;
+}
+
+.cover-date {
+    animation: fadeUp 2.2s ease both;
+}
+
+.cover-guest {
+    animation: fadeUp 2.5s ease both;
+}
+
+.open-button {
+    animation: buttonAppear 2.8s ease both;
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+        letter-spacing: 8px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: normal;
+    }
+}
+
+@keyframes dividerReveal {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 75px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Tombol cover */
+
+.open-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.open-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transition: 0.7s;
+}
+
+.open-button:hover::before {
+    left: 130%;
+}
+
+
+/* =========================================
+   2. SAVE THE DATE ANIMATION
+========================================= */
+
+.save-date-frame {
+    animation: frameAppear 1.8s ease both;
+}
+
+.save-date-inner {
+    animation: innerAppear 2s ease both;
+}
+
+.save-date-flower {
+    animation: flowerRotate 8s linear infinite;
+}
+
+.save-date-names {
+    animation: nameReveal 2s ease both;
+}
+
+.floral-decoration {
+    animation: flowerFloat 6s ease-in-out infinite;
+}
+
+@keyframes frameAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes innerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowerRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   3. HERO ANIMATION
+========================================= */
+
+.hero-background {
+    animation: heroCinematic 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroCinematic {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+.hero-content {
+    animation: heroTextAppear 2s ease both;
+}
+
+@keyframes heroTextAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   4. OPENING ANIMATION
+========================================= */
+
+.opening-title {
+    animation: fadeUp 1.5s ease both;
+}
+
+.ornament-divider {
+    animation: flowerFloat 5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   5. COUPLE ANIMATION
+========================================= */
+
+.couple-image {
+    transition:
+        transform 0.8s ease,
+        box-shadow 0.8s ease;
+}
+
+.couple-image:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(41,70,56,0.15);
+}
+
+.couple-name {
+    transition: letter-spacing 0.5s ease;
+}
+
+.couple-name:hover {
+    letter-spacing: 2px;
+}
+
+.couple-separator {
+    animation: separatorFloat 4s ease-in-out infinite;
+}
+
+@keyframes separatorFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =========================================
+   6. COUNTDOWN ANIMATION
+========================================= */
+
+.countdown-item {
+    transition: all 0.5s ease;
+}
+
+.countdown-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.1);
+    border-color: var(--gold);
+}
+
+.countdown-item span {
+    display: block;
+    animation: numberAppear 0.5s ease;
+}
+
+@keyframes numberAppear {
+    from {
+        opacity: 0.3;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   7. GALLERY ANIMATION
+========================================= */
+
+.gallery-photo {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        box-shadow 0.5s ease;
+}
+
+.gallery-photo.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.gallery-photo img {
+    transition: transform 1s ease;
+}
+
+.gallery-photo:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-photo:hover {
+    box-shadow: 0 18px 35px rgba(41,70,56,0.18);
+}
+
+
+/* =========================================
+   8. WEDDING EVENT ANIMATION
+========================================= */
+
+.event-card {
+    transition:
+        transform 0.6s ease,
+        box-shadow 0.6s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.event-ornament {
+    animation: flowerFloat 5s ease-in-out infinite;
+}
+
+.location-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.location-button:hover {
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   9. RSVP ANIMATION
+========================================= */
+
+#rsvpForm input,
+#rsvpForm select {
+    transition:
+        border-color 0.4s ease,
+        background 0.4s ease,
+        transform 0.4s ease;
+}
+
+#rsvpForm input:focus,
+#rsvpForm select:focus {
+    border-color: var(--gold);
+    background: white;
+    transform: translateY(-3px);
+}
+
+.rsvp-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.rsvp-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(41,70,56,0.2);
+}
+
+
+/* =========================================
+   10. CLOSING ANIMATION
+========================================= */
+
+.closing-flower {
+    animation: flowerRotate 12s linear infinite;
+}
+
+.closing-names {
+    animation: nameReveal 2s ease both;
+}
+
+.closing-divider {
+    animation: dividerReveal 2s ease both;
+}
+
+
+/* =========================================
+   11. MUSIC ANIMATION
+========================================= */
+
+.music-button {
+    transition: transform 0.4s ease;
+}
+
+.music-button:not(.paused) {
+    animation: musicRotate 5s linear infinite;
+}
+
+.music-button.paused {
+    animation: none;
+}
+
+.music-button:hover {
+    transform: scale(1.15);
+}
+
+@keyframes musicRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   12. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   MOBILE INTERACTION
+========================================= */
+
+.open-button:active,
+.save-date-button:active,
+.location-button:active,
+.rsvp-button:active {
+    transform: scale(0.96);
+}
+
+.gallery-photo:active {
+    transform: scale(0.98);
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) {
+
+    .gallery-photo:hover img,
+    .couple-image:hover img,
+    .event-card:hover {
+        transform: none;
+    }
+
+}
