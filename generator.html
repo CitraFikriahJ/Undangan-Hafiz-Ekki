@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Link Undangan | Hafiz & Ekki</title>
+    <style>
+        :root {
+            --ivory: #f8f4ec;
+            --green: #294638;
+            --burgundy: #783b48;
+            --gold: #b69a65;
+            --text: #3d352e;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--ivory);
+            color: var(--text);
+            padding: 32px 18px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid #e2d8c5;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: var(--green);
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #6b6056;
+            margin-bottom: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--green);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #cbbd9f;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+            background: #fffdf9;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0 24px;
+        }
+
+        button, .btn-link {
+            padding: 11px 16px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        button:active, .btn-link:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: #efe7d6;
+            color: var(--green);
+        }
+
+        .btn-wa {
+            background: #1f7a4c;
+            color: var(--white);
+        }
+
+        .box {
+            background: #faf6ee;
+            border: 1px solid #e6dcc8;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .box-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--burgundy);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .link-output {
+            word-break: break-all;
+            font-size: 14px;
+            background: var(--white);
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px dashed var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .status {
+            font-size: 13px;
+            color: var(--green);
+            min-height: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .batch-list {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .batch-item {
+            background: var(--white);
+            border: 1px solid #e6dcc8;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .batch-item strong {
+            display: block;
+            font-size: 14px;
+            color: var(--green);
+        }
+
+        .batch-item span {
+            font-size: 12px;
+            color: #6b6056;
+            word-break: break-all;
+        }
+
+        .small-btn {
+            padding: 7px 11px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generator Undangan — Hafiz & Ekki</h1>
+        <p class="subtitle">Buat tautan undangan otomatis dengan parameter <code>?to=</code> dan pesan WhatsApp tanpa menyalin kode HTML satu per satu.</p>
+
+        <div class="grid">
+            <div>
+                <label for="baseUrl">URL Dasar Undangan</label>
+                <input type="text" id="baseUrl" placeholder="https://citrafikriahj.github.io/Undangan-Hafiz-Ekki/">
+            </div>
+            <div>
+                <label for="guestInput">Nama Tamu / Keluarga</label>
+                <input type="text" id="guestInput" placeholder="Contoh: Keluarga Bapak Ahmad">
+            </div>
+        </div>
+
+        <div class="status" id="statusMessage"></div>
+
+        <div class="box">
+            <div class="box-title">Hasil Tautan Undangan</div>
+            <div class="link-output" id="generatedLink">-</div>
+            <div class="actions" style="margin: 0;">
+                <button type="button" class="btn-primary" id="copyLinkBtn">Salin Link</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="previewLinkBtn">Buka Preview</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-title">Pesan Undangan WhatsApp</div>
+            <textarea id="waMessage"></textarea>
+            <div class="actions" style="margin: 12px 0 0;">
+                <button type="button" class="btn-secondary" id="copyMsgBtn">Salin Pesan</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" id="sendWaBtn">Kirim ke WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-title">Buat Sekaligus Banyak Tamu (1 Nama per Baris)</div>
+            <label for="batchGuests">Daftar Nama Tamu</label>
+            <textarea id="batchGuests" placeholder="Keluarga Bapak Ahmad&#10;Ibu Rina & Partner&#10;Rizky Pratama"></textarea>
+            <div class="actions" style="margin: 12px 0 0;">
+                <button type="button" class="btn-primary" id="generateBatchBtn">Generate Daftar Tamu</button>
+                <button type="button" class="btn-secondary" id="copyAllLinksBtn">Salin Semua Link</button>
+            </div>
+            <div class="batch-list" id="batchResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const baseUrlInput = document.getElementById("baseUrl");
+        const guestInput = document.getElementById("guestInput");
+        const generatedLinkEl = document.getElementById("generatedLink");
+        const previewLinkBtn = document.getElementById("previewLinkBtn");
+        const waMessageEl = document.getElementById("waMessage");
+        const sendWaBtn = document.getElementById("sendWaBtn");
+        const statusMessageEl = document.getElementById("statusMessage");
+        const batchGuestsEl = document.getElementById("batchGuests");
+        const batchResultEl = document.getElementById("batchResult");
+
+        function getDefaultBaseUrl() {
+            const origin = window.location.origin;
+            const path = window.location.pathname;
+            if (origin && origin.startsWith("http")) {
+                const folderPath = path.substring(0, path.lastIndexOf("/") + 1);
+                return `${origin}${folderPath}`;
+            }
+            return "https://citrafikriahj.github.io/Undangan-Hafiz-Ekki/";
+        }
+
+        baseUrlInput.value = getDefaultBaseUrl();
+
+        function normalizeBaseUrl(rawUrl) {
+            let trimmed = rawUrl.trim();
+            if (!trimmed) return "https://citrafikriahj.github.io/Undangan-Hafiz-Ekki/";
+            trimmed = trimmed.replace(/index\.html$/i, "");
+            if (!trimmed.endsWith("/")) {
+                trimmed += "/";
+            }
+            return trimmed;
+        }
+
+        function buildInviteUrl(guestName) {
+            const base = normalizeBaseUrl(baseUrlInput.value);
+            const url = new URL(base);
+            if (guestName && guestName.trim() !== "") {
+                url.searchParams.set("to", guestName.trim());
+            } else {
+                url.searchParams.delete("to");
+            }
+            return url.toString();
+        }
+
+        function buildWaText(guestName, inviteUrl) {
+            const displayGuest = guestName && guestName.trim() !== "" ? guestName.trim() : "Tamu Undangan";
+            return (
+                `Assalamu'alaikum Wr. Wb.\n\n` +
+                `Yth. ${displayGuest}\n\n` +
+                `Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:\n` +
+                `Hafiz & Ekki\n` +
+                `Minggu, 20 Desember 2026\n\n` +
+                `Informasi lengkap dan konfirmasi kehadiran dapat dilihat melalui tautan berikut:\n` +
+                `${inviteUrl}\n\n` +
+                `Merupakan suatu kebahagiaan bagi kami apabila berkenan hadir dan memberikan doa restu.\n\n` +
+                `Terima kasih.\n` +
+                `Wassalamu'alaikum Wr. Wb.`
+            );
+        }
+
+        function updateSingleGenerator() {
+            const guestName = guestInput.value.trim();
+            const inviteUrl = buildInviteUrl(guestName);
+            const messageText = buildWaText(guestName, inviteUrl);
+
+            generatedLinkEl.textContent = inviteUrl;
+            previewLinkBtn.href = inviteUrl;
+            waMessageEl.value = messageText;
+            sendWaBtn.href = `https://wa.me/?text=${encodeURIComponent(messageText)}`;
+        }
+
+        function showStatus(text) {
+            statusMessageEl.textContent = text;
+            setTimeout(() => {
+                if (statusMessageEl.textContent === text) {
+                    statusMessageEl.textContent = "";
+                }
+            }, 2500);
+        }
+
+        async function copyToClipboard(text, successLabel) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showStatus(successLabel);
+            } catch {
+                const temp = document.createElement("textarea");
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+                showStatus(successLabel);
+            }
+        }
+
+        guestInput.addEventListener("input", updateSingleGenerator);
+        baseUrlInput.addEventListener("input", () => {
+            updateSingleGenerator();
+            renderBatchList();
+        });
+
+        document.getElementById("copyLinkBtn").addEventListener("click", () => {
+            copyToClipboard(generatedLinkEl.textContent, "Tautan undangan berhasil disalin.");
+        });
+
+        document.getElementById("copyMsgBtn").addEventListener("click", () => {
+            copyToClipboard(waMessageEl.value, "Pesan WhatsApp berhasil disalin.");
+        });
+
+        function renderBatchList() {
+            const lines = batchGuestsEl.value
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
+
+            batchResultEl.innerHTML = "";
+
+            lines.forEach((name) => {
+                const link = buildInviteUrl(name);
+                const msg = buildWaText(name, link);
+
+                const item = document.createElement("div");
+                item.className = "batch-item";
+
+                const info = document.createElement("div");
+                const title = document.createElement("strong");
+                title.textContent = name;
+                const urlSpan = document.createElement("span");
+                urlSpan.textContent = link;
+                info.appendChild(title);
+                info.appendChild(urlSpan);
+
+                const btns = document.createElement("div");
+                btns.style.display = "flex";
+                btns.style.gap = "8px";
+
+                const copyBtn = document.createElement("button");
+                copyBtn.type = "button";
+                copyBtn.className = "btn-secondary small-btn";
+                copyBtn.textContent = "Salin Link";
+                copyBtn.addEventListener("click", () => {
+                    copyToClipboard(link, `Link untuk "${name}" disalin.`);
+                });
+
+                const waBtn = document.createElement("a");
+                waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                waBtn.target = "_blank";
+                waBtn.rel = "noopener noreferrer";
+                waBtn.className = "btn-wa small-btn";
+                waBtn.textContent = "WA";
+
+                btns.appendChild(copyBtn);
+                btns.appendChild(waBtn);
+
+                item.appendChild(info);
+                item.appendChild(btns);
+                batchResultEl.appendChild(item);
+            });
+        }
+
+        document.getElementById("generateBatchBtn").addEventListener("click", () => {
+            renderBatchList();
+            showStatus("Daftar tautan tamu berhasil dibuat.");
+        });
+
+        document.getElementById("copyAllLinksBtn").addEventListener("click", () => {
+            const lines = batchGuestsEl.value
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
+
+            if (lines.length === 0) {
+                showStatus("Masukkan minimal satu nama tamu terlebih dahulu.");
+                return;
+            }
+
+            const combined = lines
+                .map((name) => `${name}: ${buildInviteUrl(name)}`)
+                .join("\n");
+
+            copyToClipboard(combined, `${lines.length} tautan tamu berhasil disalin.`);
+        });
+
+        updateSingleGenerator();
+    </script>
+</body>
+</html>
