@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const message =
                 "Assalamu'alaikum Wr. Wb.\n\n" +
-                "Saya ingin mengonfirmasi kehadiran pada acara pernikahan Hafiz & Ekki.\n\n" +
+                "Saya ingin mengonfirmasi kehadiran pada acara pernikahan Hafis & Ekki.\n\n" +
                 "Nama: " + name + "\n" +
                 "Konfirmasi: " + attendance + "\n\n" +
                 "Terima kasih.\n" +
